@@ -1,0 +1,41 @@
+[project]
+name = "decentralized-community-solar-garden"
+version = "1.0.0"
+authors = ["Community Solar Garden Team"]
+description = "Blockchain-powered platform for community solar ownership and energy credit distribution"
+telemetry = true
+cache_dir = "./.clarinet"
+
+[contracts.solar-garden-manager]
+path = "contracts/solar-garden-manager.clar"
+clarity_version = 2
+epoch = 2.4
+
+[contracts.energy-credit-distributor]
+path = "contracts/energy-credit-distributor.clar"
+clarity_version = 2
+epoch = 2.4
+
+[repl]
+costs_version = 3
+parser_version = 2
+
+[repl.analysis]
+passes = ["check_checker"]
+
+[networks]
+simnet = "http://localhost:20443"
+testnet = "https://stacks-node-api.testnet.stacks.co"
+mainnet = "https://stacks-node-api.mainnet.stacks.co"
+
+[networks.simnet.accounts.deployer]
+mnemonic = "twice kind fence tip hidden tilt action fragile skin nothing glory cousin green tomorrow spring wrist shed math olympic multiply hip blue scout claw"
+balance = 100_000_000_000_000
+
+[networks.simnet.accounts.wallet_1]
+mnemonic = "sell invite acquire kitten bamboo drastic jelly vivid peace spawn twice guilt pave pen trash pretty park cube fragile unaware remain midnight betray rebuild"
+balance = 100_000_000_000_000
+
+[networks.simnet.accounts.wallet_2]
+mnemonic = "hold excess usual excess ring elephant install account glad dry fragile donkey gaze humble truck breeze nation gasp vacuum limb head keep delay hospital"
+balance = 100_000_000_000_000
