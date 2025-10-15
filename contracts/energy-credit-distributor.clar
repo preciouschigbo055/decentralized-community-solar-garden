@@ -264,7 +264,7 @@
         
         ;; This would integrate with solar-garden-manager to get ownership shares
         ;; For now, simplified implementation
-        (try! (distribute-credits-to-owners transaction-id installation-id total-credits))
+        (unwrap! (distribute-credits-to-owners transaction-id installation-id total-credits) ERR-INVALID-AMOUNT)
         
         ;; Update total credits issued
         (var-set total-credits-issued (+ (var-get total-credits-issued) total-credits))
@@ -426,8 +426,8 @@
             
             ;; If selling to grid, create community bonus credits
             (if (is-eq transaction-type "sell-to-grid")
-                (try! (issue-community-bonus-credits installation-id energy-amount))
-                (ok u0))
+                (unwrap! (issue-community-bonus-credits installation-id energy-amount) ERR-INVALID-AMOUNT)
+                u0)
             
             (var-set next-credit-transaction-id (+ transaction-id u1))
             (ok transaction-id))))
