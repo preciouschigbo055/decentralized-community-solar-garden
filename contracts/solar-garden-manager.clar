@@ -293,7 +293,7 @@
         (asserts! (<= (+ (get raised-amount round) investment-amount) (get target-amount round)) ERR-INVALID-AMOUNT)
         
         ;; Calculate ownership shares (simplified: 1 share per STX invested)
-        (let ((ownership-shares investment-amount)
+        (let ((new-ownership-shares investment-amount)
               (incentive-bonus (/ (* investment-amount (get incentive-percentage round)) u10000)))
             
             ;; Record investment
@@ -301,7 +301,7 @@
                 investment-amount: (+ current-investment investment-amount),
                 ownership-shares: (+ (default-to u0 
                     (get ownership-shares (map-get? community-investments { investor: tx-sender, round-id: round-id })))
-                    ownership-shares),
+                    new-ownership-shares),
                 investment-date: block-height,
                 incentive-bonus: (+ (default-to u0 
                     (get incentive-bonus (map-get? community-investments { investor: tx-sender, round-id: round-id })))
@@ -313,14 +313,14 @@
             (let ((current-shares (default-to u0 
                     (get total-shares (map-get? ownership-shares { owner: tx-sender, installation-id: installation-id })))))
                 (map-set ownership-shares { owner: tx-sender, installation-id: installation-id } {
-                    total-shares: (+ current-shares ownership-shares),
+                    total-shares: (+ current-shares new-ownership-shares),
                     purchase-price: (+ (default-to u0 
                         (get purchase-price (map-get? ownership-shares { owner: tx-sender, installation-id: installation-id })))
                         investment-amount),
                     acquisition-date: block-height,
                     last-dividend-claim: u0,
                     transfer-restrictions: false,
-                    voting-weight: (+ current-shares ownership-shares)
+                    voting-weight: (+ current-shares new-ownership-shares)
                 }))
             
             ;; Update investment round
@@ -338,7 +338,7 @@
             ;; Update total community investment
             (var-set total-community-investment (+ (var-get total-community-investment) investment-amount))
             
-            (ok ownership-shares))))
+            (ok new-ownership-shares))))
 
 ;; ===================================
 ;; MAINTENANCE COORDINATION FUNCTIONS
